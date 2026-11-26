@@ -1,0 +1,21 @@
+{
+  "required": true,
+  "package": "com.blockscepter.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BlastInvulnerable",
+    "BlockPlaceMixin",
+    "FarlandMixin",
+    "InventoryScrollMixin",
+    "MiningFatigue3Fixing",
+    "TestMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "client": [
+  ]
+}

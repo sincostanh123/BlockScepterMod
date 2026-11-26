@@ -1,0 +1,31 @@
+{
+    "parent": "minecraft:item/handheld",
+    "textures": {
+        "layer0": "blockscepter:item/spear"
+    },
+    "display": {
+        "thirdperson_righthand": {
+            "scale": [2,2,1],
+            "rotation": [-45,-90,0],
+            "translation": [0,0,0]
+        },
+        "thirdperson_lefthand": {
+            "scale": [2,2,1],
+            "rotation": [-45,90,0],
+            "translation": [0,0,0]
+        },
+        "gui": {
+            "scale": [2,2,2]
+        },
+        "firstperson_righthand": {
+            "scale": [2,2,1],
+            "rotation": [-45,-90,0],
+            "translation": [5,0,-10]
+        },
+        "firstperson_lefthand": {
+            "scale": [2,2,1],
+            "rotation": [-45,90,0],
+            "translation": [5,0,-10]
+        }
+    }
+}

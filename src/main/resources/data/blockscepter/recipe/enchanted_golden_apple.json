@@ -1,0 +1,20 @@
+{
+    "type": "crafting_shaped",
+    "pattern": [
+        "AAA",
+        "ABA",
+        "AAA"
+    ],
+    "key": {
+        "A": {
+            "item": "gold_block"
+        },
+        "B": {
+            "item": "apple"
+        }
+    },
+    "result": {
+        "id": "enchanted_golden_apple"
+    },
+    "category": "misc"
+}

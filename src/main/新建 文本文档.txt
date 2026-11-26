@@ -1,0 +1,56 @@
+	at knot//net.minecraft.block.PistonBlock.handler$zga000$blockscepter$onPlacedMixin(PistonBlock.java:524)
+	at knot//net.minecraft.block.PistonBlock.tryMove(PistonBlock.java)
+	at knot//net.minecraft.block.PistonBlock.neighborUpdate(PistonBlock.java:108)
+	at knot//net.minecraft.block.AbstractBlock$AbstractBlockState.neighborUpdate(AbstractBlock.java:1113)
+	at knot//net.minecraft.world.block.NeighborUpdater.tryNeighborUpdate(NeighborUpdater.java:42)
+	at knot//net.minecraft.world.block.ChainRestrictedNeighborUpdater$SixWayEntry.update(ChainRestrictedNeighborUpdater.java:132)
+	at knot//net.minecraft.world.block.ChainRestrictedNeighborUpdater.runQueuedUpdates(ChainRestrictedNeighborUpdater.java:78)
+	at knot//net.minecraft.world.block.ChainRestrictedNeighborUpdater.enqueue(ChainRestrictedNeighborUpdater.java:65)
+	at knot//net.minecraft.world.block.ChainRestrictedNeighborUpdater.updateNeighbors(ChainRestrictedNeighborUpdater.java:47)
+	at knot//net.minecraft.server.world.ServerWorld.updateNeighborsAlways(ServerWorld.java:1044)
+	at knot//net.minecraft.server.world.ServerWorld.updateNeighbors(ServerWorld.java:1474)
+	at knot//net.minecraft.world.World.setBlockState(World.java:250)
+	at knot//net.minecraft.world.World.setBlockState(World.java:217)
+	at knot//net.minecraft.item.BlockItem.place(BlockItem.java:153)
+	at knot//net.minecraft.item.BlockItem.place(BlockItem.java:76)
+	at knot//net.minecraft.item.BlockItem.useOnBlock(BlockItem.java:46)
+	at knot//net.minecraft.item.ItemStack.useOnBlock(ItemStack.java:373)
+	at knot//net.minecraft.server.network.ServerPlayerInteractionManager.interactBlock(ServerPlayerInteractionManager.java:372)
+	at knot//net.minecraft.server.network.ServerPlayNetworkHandler.onPlayerInteractBlock(ServerPlayNetworkHandler.java:1158)
+	at knot//net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket.apply(PlayerInteractBlockC2SPacket.java:42)
+	at knot//net.minecraft.network.packet.c2s.play.PlayerInteractBlockC2SPacket.apply(PlayerInteractBlockC2SPacket.java:10)
+	at knot//net.minecraft.network.NetworkThreadUtils.method_11072(NetworkThreadUtils.java:27)
+	at knot//net.minecraft.server.ServerTask.run(ServerTask.java:18)
+	at knot//net.minecraft.util.thread.ThreadExecutor.executeTask(ThreadExecutor.java:162)
+	at knot//net.minecraft.util.thread.ReentrantThreadExecutor.executeTask(ReentrantThreadExecutor.java:23)
+	at knot//net.minecraft.server.MinecraftServer.executeTask(MinecraftServer.java:864)
+	at knot//net.minecraft.server.MinecraftServer.executeTask(MinecraftServer.java:173)
+	at knot//net.minecraft.util.thread.ThreadExecutor.runTask(ThreadExecutor.java:136)
+	at knot//net.minecraft.server.MinecraftServer.runOneTask(MinecraftServer.java:846)
+	at knot//net.minecraft.server.MinecraftServer.runTask(MinecraftServer.java:840)
+	at knot//net.minecraft.util.thread.ThreadExecutor.runTasks(ThreadExecutor.java:145)
+	at knot//net.minecraft.server.MinecraftServer.runTasks(MinecraftServer.java:810)
+	at knot//net.minecraft.server.MinecraftServer.runTasksTillTickEnd(MinecraftServer.java:815)
+	at knot//net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702)
+	at knot//net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+
+	at knot/com.blockscepter.Util.logStackTrace(Util.java:365) ~[main/:?]
+	at knot/net.minecraft.item.BlockItem.handler$zej000$blockscepter$onPlacedMixin(BlockItem.java:532) ~[minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.item.BlockItem.useOnBlock(BlockItem.java) ~[minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.item.ItemStack.useOnBlock(ItemStack.java:373) ~[minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.network.ClientPlayerInteractionManager.interactBlockInternal(ClientPlayerInteractionManager.java:363) ~[minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.network.ClientPlayerInteractionManager.method_41933(ClientPlayerInteractionManager.java:318) ~[minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.network.ClientPlayerInteractionManager.sendSequencedPacket(ClientPlayerInteractionManager.java:279) [minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.network.ClientPlayerInteractionManager.interactBlock(ClientPlayerInteractionManager.java:317) [minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.MinecraftClient.doItemUse(MinecraftClient.java:1852) [minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.MinecraftClient.handleInputEvents(MinecraftClient.java:2119) [minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.MinecraftClient.tick(MinecraftClient.java:1938) [minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.MinecraftClient.render(MinecraftClient.java:1246) [minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.MinecraftClient.run(MinecraftClient.java:882) [minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:256) [minecraft-merged-48f5f74c97-1.21.1-net.fabricmc.yarn.1_21_1.1.21.1+build.3-v2.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:480) [fabric-loader-0.16.14.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:74) [fabric-loader-0.16.14.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.16.14.jar:?]
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]

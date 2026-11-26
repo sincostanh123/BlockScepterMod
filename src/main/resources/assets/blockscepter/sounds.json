@@ -1,0 +1,32 @@
+{
+  "item.blockscepter.fill":
+  {
+    "subtitle":"subtitles.item.blockscepter.fill",
+    "sounds":[
+      "blockscepter:fill1",
+      "blockscepter:fill2"
+    ]
+  },
+  "item.blockscepter.laser":
+  {
+    "subtitle":"subtitles.item.blockscepter.laser",
+    "sounds":["blockscepter:laser"]
+  },
+  "item.blockscepter.hit":
+  {
+    "subtitle":"subtitles.item.blockscepter.hit",
+    "sounds":["blockscepter:hit"]
+  },
+  "item.blockscepter.fire":
+  {
+    "subtitle":"subtitles.item.blockscepter.fire",
+    "sounds":["blockscepter:fire"]
+  },
+  "item.blockscepter.bgm":
+  {
+    "subtitle": "subtitles.item.blockscepter.bgm",
+    "sounds": ["blockscepter:pigstep"]
+  }
+
+
+}

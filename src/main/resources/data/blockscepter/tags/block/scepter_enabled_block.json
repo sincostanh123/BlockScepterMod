@@ -1,0 +1,33 @@
+{
+    "replace": false,
+    "values": [
+        "anvil",
+        "beacon",
+        "bedrock",
+        "bell",
+        "brewing_stand",
+        "campfire",
+        "cauldron",
+        "cobweb",
+        "emerald_block",
+        "#minecraft:ice",
+        "lapis_block",
+        "lightning_rod",
+        "netherite_block",
+        "netherrack",
+        "oak_log",
+        "obsidian",
+        "piston",
+        "pointed_dripstone",
+        "redstone_block",
+        "#minecraft:snow",
+        "tnt",
+        "wither_skeleton_skull",
+        "enchanting_table",
+        "note_block",
+        "jukebox",
+        "diamond_block",
+        "gold_block",
+        "jungle_log"
+    ]
+}

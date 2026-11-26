@@ -1,0 +1,15 @@
+{
+"values": ["minecraft:air",
+"minecraft:cave_air",
+"minecraft:water",
+"minecraft:vine",
+"minecraft:weeping_vines_plant",
+"minecraft:tall_grass",
+"minecraft:short_grass",
+"#minecraft:flowers",
+"#minecraft:flower_pots",
+"minecraft:ladder",
+"minecraft:water",
+"minecraft:fire"
+    ]
+    }

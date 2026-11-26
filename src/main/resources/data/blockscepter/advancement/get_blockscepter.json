@@ -1,0 +1,32 @@
+{
+    "criteria": {
+        "blockscepter": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                    "items": "blockscepter:blockscepter"
+
+                    }
+                ]
+            }
+        
+        }
+    },
+    "display": {
+        "description": "合成一个权杖",
+        "icon": {
+            "count": 1,
+            "id": "blockscepter:blockscepter"
+        },
+        "title": {"text": "王登其座","color": "yellow","bold": true},
+        "background": "blockscepter:textures/item/creation_core_side.png"
+    },
+    "sends_telemetry_event": true,
+    "rewards": {
+        "experience": 50,
+        "recipes": [
+            "blockscepter:creation_core"
+        ]
+    }
+}

@@ -1,0 +1,8 @@
+summon armor_stand ~ ~ ~ {Pose:{LeftArm:[-90f,20f,0f],RightArm:[30f,30f,30f],LeftLeg:[0f,0f,-10f],RightLeg:[0f,0f,10f],Head:[-10f,0f,0f]},ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Tags:["__GOD__"],Invulnerable:1b,DisabledSlots:4194303,CustomName:'"God"',CustomNameVisible:1b}
+data modify entity @n[type=armor_stand] Rotation set from entity @s Rotation
+effect give @n[type=armor_stand,tag=__GOD__] glowing infinite
+data modify entity @n[tag=__GOD__] HandItems set value [{id:"blockscepter:netherite_spear"},{id:"blockscepter:creation_scepter"}]
+data modify entity @n[tag=__GOD__] ArmorItems[0] set value {id:netherite_boots,components:{"minecraft:enchantments":{levels:{protection:5,depth_strider:3,soul_speed:3,feather_falling:4,thorns:3}},"minecraft:trim":{material:emerald,pattern:wild},"minecraft:unbreakable":{}}}
+data modify entity @n[tag=__GOD__] ArmorItems[1] set value {id:netherite_leggings,components:{"minecraft:enchantments":{levels:{protection:5,thorns:3,swift_sneak:4}},"minecraft:trim":{material:redstone,pattern:raiser},"minecraft:unbreakable":{}}}
+data modify entity @n[tag=__GOD__] ArmorItems[2] set value {id:netherite_chestplate,components:{"minecraft:enchantments":{levels:{protection:5,thorns:3}},"minecraft:trim":{material:diamond,pattern:"minecraft:ward"},"minecraft:unbreakable":{}}}
+data modify entity @n[tag=__GOD__] ArmorItems[3] set value {id:netherite_helmet,components:{"minecraft:enchantments":{levels:{protection:5,thorns:3,aqua_affinity:2,respiration:4}},"minecraft:trim":{material:gold,pattern:tide},"minecraft:unbreakable":{}}}

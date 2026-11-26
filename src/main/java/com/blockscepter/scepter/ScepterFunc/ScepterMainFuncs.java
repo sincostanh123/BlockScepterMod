@@ -1,0 +1,84 @@
+package com.blockscepter.scepter.ScepterFunc;
+
+import com.blockscepter.BlockScepter;
+import com.blockscepter.item.ModItems;
+import com.blockscepter.scepter.ScepterFunc.functions.*;
+import com.blockscepter.tags.ModItemTags;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.registry.tag.ItemTags;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class ScepterMainFuncs {
+    public static final Map<Item,ScepterFunc> SCEPTER_MAIN_FUNCS = new HashMap<>();
+
+    public static void register(){
+        registerFunc(null,new EmptyFunc());
+        registerFunc(Items.REDSTONE_BLOCK,new RedStoneBlockFunc());
+        registerFunc(Items.BREWING_STAND,new BrewingStandMainFunc());
+        registerFunc(Items.TNT,new TntMainFunc());
+        registerFunc(Items.NETHERITE_BLOCK,new NetheriteBlockFunc());
+        registerFunc(Items.TOTEM_OF_UNDYING,new TotemOfUndyingFunc());
+        registerFunc(Items.ENDER_PEARL,new EnderPearlMainFunc());
+        registerFunc(Items.LIGHTNING_ROD,new LightningRodMainFunc());
+        registerFunc(Items.CAMPFIRE,new CampfireMainFunc());
+        registerFunc(ModItems.CREATION_CORE,new CreationCoreFunc());
+        registerFunc(Items.BEDROCK,new BedrockMainFunc());
+        registerFunc(Items.GOLDEN_CARROT,new GoldenCarrotFunc());
+        registerFunc(Items.OBSIDIAN,new ObsidianFunc());
+        registerFunc(Items.BEACON,new BeaconFunc());
+        registerFunc(Items.ANVIL,new AnvilFunc());
+        registerFunc(Items.BELL,new BellFunc());
+        registerFunc(Items.CAULDRON,new CauldronFunc());
+        registerFunc(Items.STONE,new StoneMainFunc());
+        registerFunc(Items.EXPERIENCE_BOTTLE,new ExperienceBottleFunc());
+        registerFunc(Items.FIREWORK_ROCKET,new FireworkRocketFunc());
+
+
+        BlockScepter.LOGGER.info("Scepter Main Funcs Registered.");
+        BlockScepter.LOGGER.info(ScepterMainFuncs.getStringList());
+    }
+
+
+    public static ScepterFunc getFunc(ItemStack itemStack){
+        Item item = itemStack.getItem();
+        if(item == null || item == Items.AIR){
+            return new EmptyFunc();
+        }
+        if(item.getDefaultStack().isIn(ItemTags.PICKAXES)){
+            return new PickaxeFunc();
+        }
+        if(item.getDefaultStack().isIn(ModItemTags.MELEE_WEAPON)) {
+            return new MeleeWeaponFunc();
+        }
+        if(HerobrineHeadFunc.isHerobrineHead(itemStack)){
+            return new HerobrineHeadFunc();
+        }
+        return SCEPTER_MAIN_FUNCS.getOrDefault(item,new VoidFunc());
+    }
+
+    private static void registerFunc(Item item,ScepterFunc function){
+        SCEPTER_MAIN_FUNCS.put(item,function);
+    }
+
+    public static String getStringList(){
+        StringBuilder stringBuilder= new StringBuilder();
+        stringBuilder.append("\n");
+        for(Item item : SCEPTER_MAIN_FUNCS.keySet()){
+            if(item == null){
+                stringBuilder.append("\"").append("empty").append("\"").append(" : ")
+                        .append("\"").append(SCEPTER_MAIN_FUNCS.get(null).toString()).append("\"")
+                        .append("\n");
+                continue;
+            }
+            stringBuilder.append("\"").append(item.toString()).append("\"").append(" : ")
+                    .append("\"").append(SCEPTER_MAIN_FUNCS.get(item).toString()).append("\"")
+                    .append("\n");
+        }
+        return stringBuilder.toString();
+
+    }
+}

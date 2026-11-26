@@ -1,0 +1,2 @@
+summon armor_stand ~ ~ ~ {ShowArms:1b,NoGravity:1b,Pose:{LeftArm:[0f,0f,0f],RightArm:[0f,0f,0f]},NoBasePlate:1b,Invulnerable:1b,ArmorItems:[{id:"leather_boots",components:{"dyed_color":{rgb:4605510}}},{id:"leather_leggings",components:{dyed_color:{rgb:3024491}}},{id:"leather_chestplate",components:{dyed_color:{rgb:37008}}},{id:"player_head",components:{profile:"MHF_Herobrine"}}],CustomName:'"Herobrine"',CustomNameVisible:1b,Tags:["Herobrine"],DisabledSlots:4194303}
+data modify entity @n[type=armor_stand] Rotation set from entity @s Rotation

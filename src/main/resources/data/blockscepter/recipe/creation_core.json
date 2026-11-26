@@ -1,0 +1,42 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "ABC",
+        "DEF",
+        "GHI"
+    ],
+    "key": {
+        "A": {
+            "item": "netherite_block"
+        },
+        "B": {
+            "item": "nether_star"
+        },
+        "C": {
+            "item": "obsidian"
+        },
+        "D": {
+            "item": "diamond_block"
+        },
+        "E": {
+            "item": "grass_block"
+        },
+        "F": {
+            "item": "lodestone"
+        },
+        "G": {
+            "item": "purpur_block"
+        },
+        "H": {
+            "item": "dragon_egg"
+        },
+        "I": {
+            "item": "ender_eye"
+        }
+    },
+    "result": {
+        "id": "blockscepter:creation_core",
+        "count": 1
+    },
+    "category": "equipment"
+}

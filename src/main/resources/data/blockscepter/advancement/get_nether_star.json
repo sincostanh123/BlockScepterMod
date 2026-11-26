@@ -1,0 +1,19 @@
+{
+    "criteria": {
+        "a": {
+            "trigger": "inventory_changed",
+            "conditions": {
+                "items": [
+                    {
+                        "items": "nether_star"
+                    }
+                ]
+            }
+        }
+    },
+    "rewards": {
+        "recipes": [
+            "blockscepter:scepter"
+        ]
+    }
+}

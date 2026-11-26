@@ -1,0 +1,22 @@
+{
+    "parent": "minecraft:block/block",
+    "elements": [
+        {
+            "from": [0,0,0],
+            "to": [16,16,16],
+            "faces": {
+                "up": {"texture": "#up","uv": [0,0,16,16]},
+                "down": {"texture": "#down","uv": [0,0,16,16]},
+                "east": {"texture": "#side","uv": [0,0,16,16]},
+                "north": {"texture": "#side","uv": [0,0,16,16]},
+                "south": {"texture": "#side","uv": [0,0,16,16]},
+                "west": {"texture": "#side","uv": [0,0,16,16]}
+            }
+        }
+    ],
+    "textures": {
+        "side": "blockscepter:item/creation_core_side",
+        "up": "blockscepter:item/creation_core_top",
+        "down": "blockscepter:item/creation_core_bottom"
+    }
+}

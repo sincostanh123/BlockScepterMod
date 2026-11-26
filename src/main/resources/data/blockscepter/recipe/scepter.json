@@ -1,0 +1,33 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "ABA",
+        "CDC",
+        "EFE"
+    ],
+    "key": {
+        "A":{
+            "item": "minecraft:netherite_ingot"
+        },
+        "B": {
+            "item": "minecraft:nether_star"
+        },
+        "C": {
+            "item": "minecraft:diamond"
+        },
+        "D": {
+            "item": "minecraft:blaze_rod"
+        },
+        "E": {
+            "item": "minecraft:ender_eye"
+        },
+        "F": {
+            "item": "minecraft:breeze_rod"
+        }
+    },
+    "result": {
+        "id": "blockscepter:blockscepter",
+        "count": 1
+    },
+    "category": "equipment"
+}

@@ -1,0 +1,20 @@
+{
+    "parent": "blockscepter:get_blockscepter",
+    "criteria": {
+        "a": {
+            "trigger": "impossible"
+        }
+    },
+    "rewards": {
+        "experience": 1000
+    },
+    "display": {
+        "description": "将创造核心放置在权杖之上",
+        "icon": {
+            "id": "blockscepter:creation_core"
+        },
+        "title": {"text":"神降于世","color": "yellow","bold": true},
+        "announce_to_chat": true,
+        "frame": "challenge"
+    }
+}
