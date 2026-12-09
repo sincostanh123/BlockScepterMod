@@ -144,6 +144,10 @@ public class AttackMarkerEntity extends Entity {
         boolean isCrashed = false;
         for(int i=1;i<=this.v;i++)
         {
+            // discard() 只是打标记，本 tick 结束才真正移除；不加这个守卫时，
+            // crash 后循环剩余迭代仍会重复执行 crashAction
+            // （TNT_ATTACKER 曾一次撞击叠出最多 v 个同点 TNT）。
+            if (this.isRemoved()) break;
             if (this.getCrashDetector() != null) {
                 isCrashed = this.getCrashDetector().test(this) || this.remainingTick==0;
                 //Util.tell(user,"now is "+(isCrashed?"crashed.":"not crashed."));
@@ -194,7 +198,7 @@ public class AttackMarkerEntity extends Entity {
                 (ServerWorld) player.getWorld(),player.getEyePos().add(player.getRotationVector().multiply(distance)),
                 player.getRotationVector(),v,remainingTick,player,block.getDefaultState()
         );
-        attackMarker.setCrashDetector(CrashDetector.crashOnBlockOf(block));
+        attackMarker.setCrashDetector(CrashDetector.crashOnBlockHarderThan(block));
         attackMarker.setPassAction((user1, attackMarker1, world1) -> {
             for(Entity entity : Util.getNearEntitiesInCube(attackMarker1,1)){
                 if(entity.getUuid().equals(attackMarker1.getUserID()))continue;

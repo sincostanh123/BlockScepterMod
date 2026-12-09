@@ -8,7 +8,8 @@
     "FarlandMixin",
     "InventoryScrollMixin",
     "MiningFatigue3Fixing",
-    "TestMixin"
+    "TestMixin",
+    "TntPowerFix"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -24,6 +24,7 @@ public class ScepterSubFuncs {
         registerFunc(Items.CAMPFIRE,new CampfireSubFunc());
         registerFunc(Items.ENDER_PEARL,new EnderPearlSubFunc());
         registerFunc(Items.BEDROCK,new BedrockSubFunc());
+        registerFunc(Items.WIND_CHARGE,new WindChargeSubFunc());
 
         BlockScepter.LOGGER.info("Scepter Sub Funcs Registered.");
         BlockScepter.LOGGER.info(ScepterSubFuncs.getStringList());

@@ -62,10 +62,15 @@ public class AttackMarkerTypes {
                         tnt.setVelocity(0,0,0);
                         world1.spawnEntity(tnt);
                     })
-            ).setCrashDetector(attackMarker1 ->
-                    CrashDetector.crashOnBlockOf(1).test(attackMarker1) || CrashDetector.CRASH_ON_ENTITY.test(attackMarker1)
+            ).setCrashDetector(
+                    CrashDetector.crashOnBlockHarderThan(0.1)
+                            .and(CrashDetector.crashOnBlockOf(Blocks.WATER).negate())
+                            .or(CrashDetector.CRASH_ON_ENTITY)
             )
     );
+    //attackMarker1 ->
+    //                    CrashDetector.crashOnBlockHarderThan(0.1).test(attackMarker1) && !CrashDetector.crashOnBlockOf(Blocks.WATER).test(attackMarker1)
+    //                            || CrashDetector.CRASH_ON_ENTITY.test(attackMarker1)
     public static final AttackMarkerType LIGHTNING_ATTACKER = register(
             "lightning_attacker",
             CrashDetector.EMPTY,
@@ -78,7 +83,7 @@ public class AttackMarkerTypes {
     );
     public static final AttackMarkerType FLAME_ATTACKER = register(
             "flame_attacker",
-            CrashDetector.crashOnBlockOf(2.01),
+            CrashDetector.crashOnBlockHarderThan(2.01),
             ((user, attackMarker1, world1)->{
                 int pastTick = 15 - attackMarker1.getRemainingTick();
                 world1.spawnParticles(ParticleTypes.FLAME,attackMarker1.getX(),attackMarker1.getY(),attackMarker1.getZ()
@@ -127,7 +132,7 @@ public class AttackMarkerTypes {
     );
     public static final AttackMarkerType REDSTONE_LASER = register(
             "redstone_laser",
-            CrashDetector.crashOnBlockOf(2),
+            CrashDetector.crashOnBlockHarderThan(2),
             (user, attackMarker1, world1)->{
                 ParticleEffect particle = new DustParticleEffect(new Vector3f(1,0,0),2);
                 world1.spawnParticles(

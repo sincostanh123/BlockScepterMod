@@ -120,12 +120,12 @@ public class Util {
         return Identifier.of(BlockScepter.MOD_ID,path);
     }
 
-    public static void tell(PlayerEntity player, String text){
+    public static void tell(PlayerEntity player, Object text){
         if(player==null){
             BlockScepter.LOGGER.warn("Null Pointer To Listener!");
             return;
         }
-        player.sendMessage(Text.of(text));
+        player.sendMessage(Text.of(text.toString()));
     }
 
     public static float getPitchDeg(Vec3d rotation){

@@ -36,6 +36,7 @@ public class ScepterMainFuncs {
         registerFunc(Items.STONE,new StoneMainFunc());
         registerFunc(Items.EXPERIENCE_BOTTLE,new ExperienceBottleFunc());
         registerFunc(Items.FIREWORK_ROCKET,new FireworkRocketFunc());
+        registerFunc(Items.WIND_CHARGE,new WindChargeMainFunc());
 
 
         BlockScepter.LOGGER.info("Scepter Main Funcs Registered.");

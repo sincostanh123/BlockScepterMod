@@ -1,7 +1,9 @@
 package com.blockscepter.scepter.ScepterFunc.functions;
 
 import com.blockscepter.Util;
+import com.blockscepter.api.TntPowerHolder;
 import com.blockscepter.scepter.ScepterFunc.ScepterFunc;
+import net.minecraft.block.Blocks;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.SpawnReason;
 import net.minecraft.entity.TntEntity;
@@ -17,6 +19,7 @@ public class TntMainFunc extends ScepterFunc {
         TntEntity tnt = new TntEntity(world,0,0,0,player);
         Util.setPosAndV(tnt, player, 2, 1.5);
         tnt.setFuse(40);
+        ((TntPowerHolder) tnt).setPower(6);
         world.spawnEntity(tnt);
     }
 

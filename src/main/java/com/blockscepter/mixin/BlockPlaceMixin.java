@@ -29,6 +29,6 @@ public class BlockPlaceMixin {
 
     @Inject(method = "useOnBlock", at = @At("HEAD"))
     public void onPlacedMixin(ItemUsageContext context, CallbackInfoReturnable<ActionResult> cir) {
-        Util.logStackTrace();
+//        Util.logStackTrace();
     }
 }
