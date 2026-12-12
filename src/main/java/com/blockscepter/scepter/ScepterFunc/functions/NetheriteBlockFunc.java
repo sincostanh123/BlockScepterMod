@@ -34,13 +34,10 @@ public class NetheriteBlockFunc extends ScepterFunc {
         Vec3d pos = player.getEyePos().add(player.getRotationVector().multiply(3));
         BlockPos blockPos = Util.blockPosFromVec(pos);
 
-        if(isHittingOn(player,pos)){
-            player.addVelocity(new Vec3d(0,Math.max(1,1-player.getVelocity().y),0));
+        if(isHittingOn(player,pos)) {
+            player.addVelocity(new Vec3d(0, Math.max(1, 1 - player.getVelocity().y), 0));
             player.velocityModified = true;
         }
-//        NbtCompound nbt = new NbtCompound();
-//        nbt.putInt("current_impulse_context_reset_grace_time",50);
-//        player.readCustomDataFromNbt(nbt);
 
         breakBall(world,pos,3,true);
         breakBall(world,player.getEyePos().add(player.getRotationVector().multiply(2)),3,true);
@@ -58,7 +55,7 @@ public class NetheriteBlockFunc extends ScepterFunc {
     @Override
     public int getCd(){return 40;}
 
-    private static void breakBall(ServerWorld world,Vec3d center,double range,boolean isDrop){
+    public static void breakBall(ServerWorld world,Vec3d center,double range,boolean isDrop){
         BlockPos blockPos = Util.blockPosFromVec(center);
         int intRange = MathHelper.ceil(range);
 
