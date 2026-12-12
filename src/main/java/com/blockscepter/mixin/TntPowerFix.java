@@ -6,6 +6,7 @@ import com.blockscepter.Util;
 import com.blockscepter.api.TntPowerHolder;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.TntEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.FluidState;
@@ -37,17 +38,11 @@ public class TntPowerFix implements TntPowerHolder {
     private boolean teleported;
     @Final
     @Shadow
-    private static final ExplosionBehavior TELEPORTED_EXPLOSION_BEHAVIOR =new ExplosionBehavior() {
-        @Override
-        public boolean canDestroyBlock(Explosion explosion, BlockView world, BlockPos pos, BlockState state, float power) {
-            return state.isOf(Blocks.NETHER_PORTAL) ? false : super.canDestroyBlock(explosion, world, pos, state, power);
-        }
+    private static ExplosionBehavior TELEPORTED_EXPLOSION_BEHAVIOR;
 
-        @Override
-        public Optional<Float> getBlastResistance(Explosion explosion, BlockView world, BlockPos pos, BlockState blockState, FluidState fluidState) {
-            return blockState.isOf(Blocks.NETHER_PORTAL) ? Optional.empty() : super.getBlastResistance(explosion, world, pos, blockState, fluidState);
-        }
-    };;
+    public TntPowerFix() {
+        this.power = 4;
+    }
 
 
     @Unique
@@ -63,6 +58,7 @@ public class TntPowerFix implements TntPowerHolder {
 
     @Inject(method="explode", at=@At("HEAD"), cancellable = true)
     public void explode(CallbackInfo ci) {
+//        Util.tell(MinecraftClient.getInstance().player, "power: " + this.power);
         TntEntity tntEntity = (TntEntity) (Object) this;
         tntEntity.getWorld().createExplosion(
                         tntEntity,
@@ -83,6 +79,8 @@ public class TntPowerFix implements TntPowerHolder {
     }
     @Inject(method = "readCustomDataFromNbt", at = @At("TAIL"))
     public void readCustomDataFromNbtMixin(NbtCompound nbt, CallbackInfo ci) {
-        this.power = nbt.getInt("power");
+        if(nbt.contains("power")){
+            this.power = nbt.getInt("power");
+        }
     }
 }

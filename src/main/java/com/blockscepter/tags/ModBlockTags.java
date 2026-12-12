@@ -10,6 +10,7 @@ public class ModBlockTags {
     public static final TagKey<Block> SCEPTER_ENABLED_BLOCK = of("scepter_enabled_block");
     public static final TagKey<Block> UNBREAKABLE_BLOCK = of("unbreakable_block");
     public static final TagKey<Block> AIR = of("air");
+    public static final TagKey<Block> EASY_BREAK = of("easy_break");
 
 
     private static TagKey<Block> of(String id) {

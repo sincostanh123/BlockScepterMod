@@ -10,6 +10,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.ClientPlayerEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.Items;
+import net.minecraft.util.Hand;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -61,6 +62,7 @@ public class ScepterSubFuncs {
                 && ModKeyBindings.SCEPTER_SUB_FUNC_KEYBINDING.isPressed() ) {
             ClientPlayNetworking.send(new ScepterSubFuncExePayload(player.getOffHandStack().getItem()));
             ModKeyBindings.SCEPTER_SUB_FUNC_KEYBINDING.setPressed(false);
+            player.swingHand(Hand.MAIN_HAND);
         }
         //冷却时屏蔽副手使用
         if(player.getMainHandStack().getItem() instanceof ScepterItem

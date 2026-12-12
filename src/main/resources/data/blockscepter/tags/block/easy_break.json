@@ -1,0 +1,19 @@
+{"replace": false,
+    "values": [
+    "#blockscepter:air",
+	"minecraft:fire",
+	"minecraft:snow",
+	"minecraft:redstone_wire",
+	"minecraft:repeater",
+	"minecraft:comparator",
+	"#minecraft:signs",
+	"minecraft:weeping_vines",
+	"minecraft:twisting_vines",
+	"minecraft:lava",
+	"minecraft:dirt",
+	"minecraft:grass_block",
+	"#minecraft:dirt",
+	"#minecraft:sand",
+	"#minecraft:leaves"
+]
+}

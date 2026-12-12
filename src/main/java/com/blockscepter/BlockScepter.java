@@ -16,8 +16,14 @@ import com.blockscepter.tags.ModBlockTags;
 import com.blockscepter.tags.ModItemTags;
 import net.fabricmc.api.ModInitializer;
 
+import net.minecraft.block.Block;
+import net.minecraft.registry.BuiltinRegistries;
+import net.minecraft.registry.Registries;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class BlockScepter implements ModInitializer {
 	public static final String MOD_ID = "blockscepter";
@@ -52,7 +58,6 @@ public class BlockScepter implements ModInitializer {
 		PayloadRegistry.register();
 		ServerPayloadHandlers.register();
 		ServerEvents.register();
-
 
 	}
 

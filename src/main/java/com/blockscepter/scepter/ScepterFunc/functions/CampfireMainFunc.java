@@ -28,35 +28,7 @@ public class CampfireMainFunc extends ScepterFunc {
         ServerWorld world = (ServerWorld) player.getWorld();
         Vec3d pos = player.getPos();
         Util.playSound(player, ModSoundEvents.ITEM_BLOCKSCEPTER_FIRE);
-        AttackMarkerEntity attackMarker = AttackMarkerEntity.spawn(
-                (ServerWorld) world, player.getEyePos(), player.getRotationVector().multiply(4),2, life, player, AttackMarkerTypes.FLAME_ATTACKER
-        );
-
-//        attackMarker.setCrashDetector(CrashDetector.crashOnBlockOf(2.01));
-
-//        attackMarker.setCrashAction(CrashAction.REMOVE);
-//        attackMarker.setPassAction((user, attackMarker1, world1)->{
-//            int pastTick = life - attackMarker1.getRemainingTick();
-//            world1.spawnParticles(ParticleTypes.FLAME,attackMarker1.getX(),attackMarker1.getY(),attackMarker1.getZ()
-//                    ,50+pastTick*10,1.5+pastTick*0.1,1.5+pastTick*0.1,1.5+pastTick*0.1,0.07
-//            );
-//            for(Entity entity:Util.getNearEntitiesInCube(attackMarker1,2+pastTick*0.1)){
-//                if(entity.getUuid().equals(attackMarker1.getUserID()))continue;
-//                entity.damage(world1.getDamageSources().create(DamageTypes.GENERIC,user),25-pastTick);
-//                entity.setFireTicks(1200);
-//                Vec3d motion = (entity.getPos().subtract(user.getPos())).normalize().multiply(0.5);
-//                entity.setVelocity(motion);
-//            }
-//            for(int i=-1;i<=1;i++){
-//                for(int j=-1;j<=1;j++){
-//                    for(int k=-1;k<=1;k++){
-//                        if(world1.getBlockState(attackMarker1.getBlockPos().add(i,j,k)).isIn(ModBlockTags.AIR)){
-//                            world1.setBlockState(attackMarker1.getBlockPos().add(i,j,k),Blocks.FIRE.getDefaultState());
-//                        }
-//                    }
-//                }
-//            }
-//        });
+        AttackMarkerEntity attackMarker = AttackMarkerEntity.spawn(player,1.5,2,15, AttackMarkerTypes.FLAME_ATTACKER);
     }
 
     @Override

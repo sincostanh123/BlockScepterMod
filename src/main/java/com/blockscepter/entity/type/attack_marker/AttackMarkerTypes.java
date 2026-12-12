@@ -68,9 +68,6 @@ public class AttackMarkerTypes {
                             .or(CrashDetector.CRASH_ON_ENTITY)
             )
     );
-    //attackMarker1 ->
-    //                    CrashDetector.crashOnBlockHarderThan(0.1).test(attackMarker1) && !CrashDetector.crashOnBlockOf(Blocks.WATER).test(attackMarker1)
-    //                            || CrashDetector.CRASH_ON_ENTITY.test(attackMarker1)
     public static final AttackMarkerType LIGHTNING_ATTACKER = register(
             "lightning_attacker",
             CrashDetector.EMPTY,
@@ -83,13 +80,13 @@ public class AttackMarkerTypes {
     );
     public static final AttackMarkerType FLAME_ATTACKER = register(
             "flame_attacker",
-            CrashDetector.crashOnBlockHarderThan(2.01),
+            CrashDetector.crashOnBlockHarderThan(2),
             ((user, attackMarker1, world1)->{
                 int pastTick = 15 - attackMarker1.getRemainingTick();
                 world1.spawnParticles(ParticleTypes.FLAME,attackMarker1.getX(),attackMarker1.getY(),attackMarker1.getZ()
-                        ,50+pastTick*10,1.5+pastTick*0.1,1.5+pastTick*0.1,1.5+pastTick*0.1,0.07
+                        ,30+pastTick*10,1+pastTick*0.08,1+pastTick*0.1,1+pastTick*0.1,0.07
                 );
-                for(Entity entity:Util.getNearEntitiesInCube(attackMarker1,2+pastTick*0.1)){
+                for(Entity entity:Util.getNearEntitiesInCube(attackMarker1,1+pastTick*0.1)){
                     if(entity.getUuid().equals(attackMarker1.getUserID()))continue;
                     entity.damage(world1.getDamageSources().create(DamageTypes.GENERIC,user),25-pastTick);
                     entity.setFireTicks(1200);
@@ -99,7 +96,7 @@ public class AttackMarkerTypes {
                 for(int i=-1;i<=1;i++){
                     for(int j=-1;j<=1;j++){
                         for(int k=-1;k<=1;k++){
-                            if(world1.getBlockState(attackMarker1.getBlockPos().add(i,j,k)).isIn(ModBlockTags.AIR)){
+                            if(world1.getBlockState(attackMarker1.getBlockPos().add(i,j,k)).isIn(ModBlockTags.EASY_BREAK)){
                                 world1.setBlockState(attackMarker1.getBlockPos().add(i,j,k),Blocks.FIRE.getDefaultState());
                             }
                         }
