@@ -10,13 +10,15 @@ import net.minecraft.util.math.Vec3d;
 
 public class WindChargeMainFunc extends ScepterFunc {
 
+    public static final double finalSpeed = 2.5;
+    public static final double keepRatio = 0.5;
     @Override
     public void execute(PlayerEntity player) {
         if(player.getWorld().isClient)return;
         ServerWorld world = (ServerWorld) player.getWorld();
         Vec3d rotation = player.getRotationVector();
         Vec3d v0 = player.getVelocity();
-        Vec3d v1 = v0.multiply(0.5).add(rotation.multiply(0.85));
+        Vec3d v1 = v0.multiply(keepRatio).add(rotation.multiply(finalSpeed*(1-keepRatio)));
         player.setVelocity(v1);
         player.velocityModified = true;
 
