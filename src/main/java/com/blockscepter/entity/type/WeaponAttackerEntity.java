@@ -21,13 +21,13 @@ import net.minecraft.server.world.ServerWorld;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 
-public class ItemAttackerEntity extends AttackMarkerEntity{
+public class WeaponAttackerEntity extends AttackMarkerEntity{
     private static final TrackedData<ItemStack> ITEM_STACK =
-            DataTracker.registerData(ItemAttackerEntity.class, TrackedDataHandlerRegistry.ITEM_STACK);
+            DataTracker.registerData(WeaponAttackerEntity.class, TrackedDataHandlerRegistry.ITEM_STACK);
     private static final String ITEM_NBT_KEY = "Item";
 
     public static final PassAction WEAPON_ON_PASSING_FUNC = ((user1, attackMarker, world) -> {
-        ItemAttackerEntity weaponMarker = (ItemAttackerEntity) attackMarker;
+        WeaponAttackerEntity weaponMarker = (WeaponAttackerEntity) attackMarker;
         for(Entity entity : Util.getNearEntitiesInCube(attackMarker,0.5)){
             if(!(entity instanceof LivingEntity livingEntity)) continue;
             entity.damage(world.getDamageSources().create(DamageTypes.GENERIC,user1),
@@ -40,11 +40,11 @@ public class ItemAttackerEntity extends AttackMarkerEntity{
     public void setItemStack(ItemStack itemStack){this.dataTracker.set(ITEM_STACK,itemStack);}
     public void setItemStack(Item item){this.dataTracker.set(ITEM_STACK,item.getDefaultStack());}
 
-    public static ItemAttackerEntity spawn(
+    public static WeaponAttackerEntity spawn(
             ServerWorld world, PlayerEntity user, Vec3d pos,Vec3d rotationVec,int v,int remainingTick,
             ItemStack itemStack, AttackMarkerType attackerType
             ){
-        ItemAttackerEntity weaponMarker = ModEntityTypes.WEAPON_MARKER_ENTITY.create(world);
+        WeaponAttackerEntity weaponMarker = ModEntityTypes.WEAPON_MARKER_ENTITY.create(world);
         if(weaponMarker!=null){
             weaponMarker.userID = user.getUuid();
             weaponMarker.setUser(user);
@@ -59,10 +59,10 @@ public class ItemAttackerEntity extends AttackMarkerEntity{
         world.spawnEntity(weaponMarker);
         return weaponMarker;
     }
-    public static ItemAttackerEntity spawn(
+    public static WeaponAttackerEntity spawn(
             ServerWorld world, PlayerEntity user, Vec3d pos,Vec3d rotationVec,int v,int remainingTick,ItemStack itemStack
             ){
-        ItemAttackerEntity weaponMarker = ModEntityTypes.WEAPON_MARKER_ENTITY.create(world);
+        WeaponAttackerEntity weaponMarker = ModEntityTypes.WEAPON_MARKER_ENTITY.create(world);
         if(weaponMarker!=null){
             weaponMarker.userID = user.getUuid();
             weaponMarker.setUser(user);
@@ -77,13 +77,13 @@ public class ItemAttackerEntity extends AttackMarkerEntity{
         world.spawnEntity(weaponMarker);
         return weaponMarker;
     }
-    public static ItemAttackerEntity spawn(
+    public static WeaponAttackerEntity spawn(
             ServerWorld world, PlayerEntity user, Vec3d pos,Vec3d rotationVec,int v,int remainingTick,Item item
     ){
         return spawn(world,user,pos,rotationVec,v,remainingTick,item.getDefaultStack());
     }
 
-    public ItemAttackerEntity(EntityType<?> entityType, World world) {
+    public WeaponAttackerEntity(EntityType<?> entityType, World world) {
         super(entityType, world);
         this.setItemStack(Items.WOODEN_SWORD);
         this.attackerType = AttackMarkerTypes.WEAPON_MARKER;

@@ -1,7 +1,7 @@
 package com.blockscepter.scepter.ScepterFunc.functions;
 
 import com.blockscepter.Util;
-import com.blockscepter.entity.type.ItemAttackerEntity;
+import com.blockscepter.entity.type.WeaponAttackerEntity;
 import com.blockscepter.entity.type.attack_marker.AttackMarkerTypes;
 import com.blockscepter.scepter.ScepterFunc.ScepterFunc;
 import net.minecraft.component.DataComponentTypes;
@@ -37,7 +37,7 @@ public class HerobrineHeadFunc extends ScepterFunc {
 
     public static void spawnHead(PlayerEntity player, Vec3d relativePos){
 
-        ItemAttackerEntity itemAttacker = ItemAttackerEntity.spawn(
+        WeaponAttackerEntity itemAttacker = WeaponAttackerEntity.spawn(
                 (ServerWorld) player.getWorld(), player,
                 Util.absVecFromRelativeVec(player.getEyePos(),player.getRotationVector(),relativePos),
                 player.getRotationVector(),

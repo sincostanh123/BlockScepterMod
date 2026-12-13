@@ -38,9 +38,9 @@ public class ModEntityTypes {
                     .trackingTickInterval(1)
                     .eyeHeight(0)
     );
-    public static final EntityType<ItemAttackerEntity> WEAPON_MARKER_ENTITY = register(
+    public static final EntityType<WeaponAttackerEntity> WEAPON_MARKER_ENTITY = register(
             "weapon_marker",
-            EntityType.Builder.create(ItemAttackerEntity::new,SpawnGroup.MISC)
+            EntityType.Builder.create(WeaponAttackerEntity::new,SpawnGroup.MISC)
                     .dimensions(1f,1f)
                     .maxTrackingRange(128).trackingTickInterval(1)
     );

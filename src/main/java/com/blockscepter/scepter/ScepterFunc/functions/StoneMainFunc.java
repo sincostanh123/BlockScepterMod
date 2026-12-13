@@ -11,10 +11,7 @@ public class StoneMainFunc extends ScepterFunc {
     @Override
     public void execute(PlayerEntity player) {
         if(player.getWorld().isClient)return;
-        AttackMarkerEntity.spawnBlockAttacker(
-                player,2,2,15, Blocks.STONE,5, true,true,
-                PassAction.EMPTY, CrashAction.EMPTY
-        );
+
     }
 
     @Override

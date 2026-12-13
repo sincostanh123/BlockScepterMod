@@ -1,6 +1,6 @@
 package com.blockscepter.entity.renderer;
 
-import com.blockscepter.entity.type.ItemAttackerEntity;
+import com.blockscepter.entity.type.WeaponAttackerEntity;
 import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.EntityRenderer;
@@ -12,7 +12,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.RotationAxis;
 
-public class WeaponMarkerRenderer extends EntityRenderer<ItemAttackerEntity> {
+public class WeaponMarkerRenderer extends EntityRenderer<WeaponAttackerEntity> {
     private final ItemRenderer itemRenderer;
 
     public WeaponMarkerRenderer(EntityRendererFactory.Context ctx) {
@@ -21,7 +21,7 @@ public class WeaponMarkerRenderer extends EntityRenderer<ItemAttackerEntity> {
     }
 
     @Override
-    public void render(ItemAttackerEntity entity, float yaw, float tickDelta,
+    public void render(WeaponAttackerEntity entity, float yaw, float tickDelta,
                        MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light){
         matrices.push();
         ItemStack itemStack = entity.getItemStack();
@@ -34,7 +34,7 @@ public class WeaponMarkerRenderer extends EntityRenderer<ItemAttackerEntity> {
     }
 
     @Override
-    public Identifier getTexture(ItemAttackerEntity entity) {
+    public Identifier getTexture(WeaponAttackerEntity entity) {
         return Identifier.of("textures/block/stone.png");
     }
 
