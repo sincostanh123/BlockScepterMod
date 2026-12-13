@@ -95,7 +95,7 @@ public class AttackMarkerTypes {
                 );
                 for(Entity entity:Util.getNearEntitiesInCube(attackMarker1,1+pastTick*0.1)){
                     if(entity.getUuid().equals(attackMarker1.getUserID()))continue;
-                    entity.damage(world1.getDamageSources().create(DamageTypes.GENERIC,user),25-pastTick);
+                    entity.damage(world1.getDamageSources().create(DamageTypes.IN_FIRE,user),25-pastTick);
                     entity.setFireTicks(1200);
                     Vec3d motion = (entity.getPos().subtract(user.getPos())).normalize().multiply(1);
                     entity.setVelocity(motion);

@@ -18,9 +18,9 @@ public class HerobrineHeadFunc extends ScepterFunc {
     public void execute(PlayerEntity player) {
         if(player.getWorld().isClient)return;
         spawnHead(player,new Vec3d(0,0,1));
-        spawnHead(player,new Vec3d(2,0,0));
-        spawnHead(player,new Vec3d(-2,0,0));
-        spawnHead(player,new Vec3d(0,2,0));
+//        spawnHead(player,new Vec3d(2,0,0));
+//        spawnHead(player,new Vec3d(-2,0,0));
+//        spawnHead(player,new Vec3d(0,2,0));
     }
 
     public static boolean isHerobrineHead(ItemStack itemStack){

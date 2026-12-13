@@ -77,7 +77,7 @@ public class Util {
         POSITIVE_EFFECTS.add(StatusEffects.RESISTANCE);
         POSITIVE_EFFECTS.add(StatusEffects.FIRE_RESISTANCE);
         POSITIVE_EFFECTS.add(StatusEffects.WATER_BREATHING);
-        POSITIVE_EFFECTS.add(StatusEffects.INVISIBILITY);
+//        POSITIVE_EFFECTS.add(StatusEffects.INVISIBILITY);
         POSITIVE_EFFECTS.add(StatusEffects.NIGHT_VISION);
         POSITIVE_EFFECTS.add(StatusEffects.HEALTH_BOOST);
         POSITIVE_EFFECTS.add(StatusEffects.ABSORPTION);
