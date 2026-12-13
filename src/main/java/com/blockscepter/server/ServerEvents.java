@@ -4,6 +4,7 @@ import com.blockscepter.BlockScepter;
 import com.blockscepter.Util;
 import com.blockscepter.network.payloads.ServerProfilerSyncPayload;
 import com.blockscepter.scepter.CreatorFunc.CreatorFuncs;
+import com.blockscepter.scepter.ScepterFunc.functions.ArmorFunc;
 import com.blockscepter.scepter.ScepterFunc.functions.CampfireMainFunc;
 import com.blockscepter.scepter.ScepterFunc.functions.NetheriteBlockFunc;
 import com.blockscepter.scepter.ScepterFunc.functions.PlayerHeadFunc;
@@ -24,7 +25,6 @@ public class ServerEvents {
 //            TotemOfUndyingFunc.BlessedPlayerManager.updateTick(server);
             ServerScheduledEvent.tick(server);
             for(ServerPlayerEntity player : server.getPlayerManager().getPlayerList()){
-                TotemOfUndyingFunc.BlessedPlayerManager.updateTick(player);
                 CampfireMainFunc.holdingEffect(player);
                 NetheriteBlockFunc.AttributeFunc.updateTick(player);
                 CreatorFuncs.inCreatorMode(player);

@@ -1,5 +1,6 @@
 package com.blockscepter;
 
+import com.blockscepter.effect.ModStatusEffects;
 import com.blockscepter.item.ModItems;
 import com.blockscepter.tags.ModBlockTags;
 import com.mojang.authlib.GameProfile;
@@ -14,6 +15,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.effect.StatusEffect;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.Item;
@@ -32,6 +34,7 @@ import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Uuids;
+import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
@@ -84,6 +87,8 @@ public class Util {
         POSITIVE_EFFECTS.add(StatusEffects.CONDUIT_POWER);
         POSITIVE_EFFECTS.add(StatusEffects.DOLPHINS_GRACE);
         POSITIVE_EFFECTS.add(StatusEffects.HERO_OF_THE_VILLAGE);
+        POSITIVE_EFFECTS.add(ModStatusEffects.ARMOR);
+        POSITIVE_EFFECTS.add(ModStatusEffects.BLESSING);
     }
 
     public static final Map<Item,Double> WEAPON_BONUS_DAMAGE = new HashMap<>();
@@ -239,6 +244,92 @@ public class Util {
         return staringPos;
     }
 
+    /**
+     * 1.21.1 的 {@link Entity#raycast(double, float, boolean)} 只做方块射线（内部直接调
+     * {@code World.raycast} 返回 BlockHitResult，那个 boolean 是 includeFluids 而非"包含实体"），
+     * 因此对准实体也只会返回方块。服务端没有内置的含实体射线 API（EntityUtil/EntityRaycastContext
+     * 是 1.21.5+ 才有的），所以这里自行实现：
+     * 先用方块射线限定射程（避免隔墙命中），再对射线段做 ray-AABB 相交，返回最近命中的实体。
+     *
+     * @param shooter     射线发出者（自身会被自动排除）
+     * @param maxDistance 最大射程
+     * @param tickDelta   插值帧
+     * @param filter      实体过滤条件
+     * @return 命中的最近实体，未命中返回 null
+     */
+    public static Entity raycastEntity(Entity shooter, double maxDistance, float tickDelta, Predicate<Entity> filter){
+        World world = shooter.getWorld();
+        Vec3d start = shooter.getCameraPosVec(tickDelta);
+        Vec3d rotation = shooter.getRotationVec(tickDelta);
+        double rotationLength = rotation.length();
+        if(rotationLength < 1.0E-8)return null;
+        Vec3d direction = rotation.multiply(1.0 / rotationLength);
+
+        //用方块射线限定实际射程，避免穿墙命中远处的实体
+        double reach = maxDistance;
+        HitResult blockHit = shooter.raycast(maxDistance, tickDelta, false);
+        if(blockHit != null && blockHit.getType() == HitResult.Type.BLOCK){
+            double blockDistance = start.distanceTo(blockHit.getPos());
+            if(blockDistance < reach)reach = blockDistance;
+        }
+        Vec3d end = start.add(direction.multiply(reach));
+
+        Entity closest = null;
+        double closestT = Double.MAX_VALUE;
+        double[] tOut = new double[1];
+        //射线段的轴对齐包围盒内的实体才可能命中，再逐一做精确 ray-AABB 相交
+        for(Entity entity : world.getOtherEntities(shooter, new Box(start, end), filter)){
+            if(!entity.isAlive() || entity.isSpectator())continue;
+            if(rayBoxIntersection(start, end, entity.getBoundingBox(), tOut)){
+                double t = tOut[0];
+                if(t >= 0 && t < closestT){
+                    closestT = t;
+                    closest = entity;
+                }
+            }
+        }
+        return closest;
+    }
+
+    /**
+     * 射线段 start->end 与轴对齐包围盒 box 的相交检测（slab 方法）。
+     * 命中时把入射参数 t（0~1，0 为 start）写入 tOut 并返回 true。
+     */
+    private static boolean rayBoxIntersection(Vec3d start, Vec3d end, Box box, double[] tOut){
+        double tMin = 0.0;
+        double tMax = 1.0;
+        double[] origin = {start.getX(), start.getY(), start.getZ()};
+        double[] delta = {end.getX() - start.getX(), end.getY() - start.getY(), end.getZ() - start.getZ()};
+        double[] mins = {box.minX, box.minY, box.minZ};
+        double[] maxs = {box.maxX, box.maxY, box.maxZ};
+        for(int axis = 0; axis < 3; axis++){
+            double s = origin[axis];
+            double d = delta[axis];
+            if(Math.abs(d) < 1.0E-8){
+                //与该轴平行：若起点不在 slab 内则不相交
+                if(s < mins[axis] || s > maxs[axis])return false;
+            }else{
+                double t1 = (mins[axis] - s) / d;
+                double t2 = (maxs[axis] - s) / d;
+                if(t1 > t2){
+                    double temp = t1;
+                    t1 = t2;
+                    t2 = temp;
+                }
+                tMin = Math.max(tMin, t1);
+                tMax = Math.min(tMax, t2);
+                if(tMin > tMax)return false;
+            }
+        }
+        tOut[0] = tMin;
+        return true;
+    }
+
+    /** {@link #raycastEntity(Entity, double, float, Predicate)} 的默认过滤重载（命中任意实体）。 */
+    public static Entity raycastEntity(Entity shooter, double maxDistance, float tickDelta){
+        return raycastEntity(shooter, maxDistance, tickDelta, entity -> true);
+    }
+
     public static List<Entity> getNearEntitiesInCube(Entity entity, double size, Predicate<Entity> predicate){
         Box box = new Box(
                 entity.getX()-size/2,entity.getY()-size/2,entity.getZ()-size/2,
@@ -257,8 +348,12 @@ public class Util {
 
 
     public static void clearNegativeEffect(LivingEntity entity){
-        for(RegistryEntry<StatusEffect> effect : NEGATIVE_EFFECTS){
-            entity.removeStatusEffect(effect);
+        Collection<StatusEffectInstance> effects = entity.getStatusEffects();
+        if(effects.isEmpty()) return;
+        for(StatusEffectInstance effect : effects){
+            if(!effect.getEffectType().value().isBeneficial()){
+                entity.removeStatusEffect(effect.getEffectType());
+            }
         }
     }
 
@@ -315,6 +410,10 @@ public class Util {
                 .rotateX(-(float) getPitchDeg(rotationVec) * MathHelper.RADIANS_PER_DEGREE)
                 .rotateY(-(float) getYawDeg(rotationVec) * MathHelper.RADIANS_PER_DEGREE)
                 .add(origin);
+    }
+
+    public static Vec3d frontOfEyes(Entity entity, double distance){
+        return entity.getEyePos().add(entity.getRotationVector().multiply(distance));
     }
 
     public static RegistryEntry<Enchantment> getEnchantmentEntry(RegistryKey<Enchantment> key, World world){

@@ -26,6 +26,15 @@ public class ScepterSubFuncs {
         registerFunc(Items.ENDER_PEARL,new EnderPearlSubFunc());
         registerFunc(Items.BEDROCK,new BedrockSubFunc());
         registerFunc(Items.WIND_CHARGE,new WindChargeSubFunc());
+        //对应数据包 scepter_drop/ice（#blockscepter:ice）
+        registerFunc(Items.ICE,new IceSubFunc());
+        registerFunc(Items.BLUE_ICE,new IceSubFunc());
+        registerFunc(Items.PACKED_ICE,new IceSubFunc());
+        //对应数据包 scepter_drop/snow_block（#blockscepter:snow）
+        registerFunc(Items.SNOW_BLOCK,new SnowBlockSubFunc());
+        registerFunc(Items.POWDER_SNOW_BUCKET,new SnowBlockSubFunc());
+        registerFunc(Items.SNOW,new SnowBlockSubFunc());
+        //对应数据包 scepter_drop/note_block
 
         BlockScepter.LOGGER.info("Scepter Sub Funcs Registered.");
         BlockScepter.LOGGER.info(ScepterSubFuncs.getStringList());

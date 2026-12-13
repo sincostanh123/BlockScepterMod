@@ -93,7 +93,6 @@ public class CreatorFuncs {
     public static void inCreatorMode(ServerPlayerEntity player){
         if(CreatorModeManager.isActive(player.getUuid())) {
             if(player.getWorld().getTime()%5==0){
-                TotemOfUndyingFunc.BlessedPlayerManager.setPlayer(player,600);
                 for(RegistryEntry<StatusEffect> effect : Util.POSITIVE_EFFECTS){
                     if(effect == StatusEffects.SLOW_FALLING)continue;
                     if(effect == StatusEffects.INSTANT_HEALTH)continue;

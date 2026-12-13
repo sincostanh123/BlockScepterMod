@@ -38,8 +38,7 @@ public interface CrashDetector {
             BlockPos nextBlockPos = Util.blockPosFromVec(nextPos);
             BlockState nextBlock = world1.getBlockState(nextBlockPos);
             BlockState block = world1.getBlockState(attackMarker.getBlockPos());
-            return (nextBlock.isIn(ModBlockTags.UNBREAKABLE_BLOCK) || nextBlock.getBlock().getHardness() > hardness
-                    || block.isIn(ModBlockTags.UNBREAKABLE_BLOCK) || block.getBlock().getHardness() > hardness);
+            return harderThan(nextBlock, hardness) || harderThan(block, hardness);
         });
     }
 
@@ -70,4 +69,8 @@ public interface CrashDetector {
 
 
     CrashDetector CRASH_ON_ENTITY = (attackMarker -> !Util.getNearEntitiesInCube(attackMarker, 1, entity -> !entity.getUuid().equals(attackMarker.getUserID())).isEmpty());
+    static boolean harderThan(BlockState block, double hardness){
+        return block.isIn(ModBlockTags.UNBREAKABLE_BLOCK)
+                || block.getBlock().getHardness() > hardness && !block.isIn(ModBlockTags.FLUID_BLOCK);
+    }
 }

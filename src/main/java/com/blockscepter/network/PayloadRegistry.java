@@ -26,8 +26,11 @@ public class PayloadRegistry {
 
         //注册服务器事务性能分析同步包
         PayloadTypeRegistry.playC2S().register(ServerProfilerSyncPayload.ID,ServerProfilerSyncPayload.CODEC);
-        BlockScepter.LOGGER.info("Mod Networking Payloads Registered.");
 
+        //注册青金石块粒子效果请求包
+        PayloadTypeRegistry.playS2C().register(LapisFuncParticlePayload.ID, LapisFuncParticlePayload.CODEC);
+
+        BlockScepter.LOGGER.info("Mod Networking Payloads Registered.");
 
     }
 }

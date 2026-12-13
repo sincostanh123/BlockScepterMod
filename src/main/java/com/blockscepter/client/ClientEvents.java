@@ -30,7 +30,6 @@ public class ClientEvents {
             if (player == null) return;
 
             CreatorModeManager.renderHUD(context, client.inGameHud, player.getUuid());
-            TotemOfUndyingFunc.renderIcon(context,client.inGameHud,player.getUuid());
         });
         BlockScepter.LOGGER.info("UI/HUD Renderer Registered.");
     }

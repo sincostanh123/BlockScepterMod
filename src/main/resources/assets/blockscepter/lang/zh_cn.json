@@ -27,5 +27,7 @@
   "commands.distance.success": "二者相距 %f",
   "commands.shield.add.success": "已为%d个实体添加护盾",
   "commands.shield.remove.success": "已移除%d个实体的护盾",
-  "commands.rename.success": "已将%d个实体重命名为%s"
+  "commands.rename.success": "已将%d个实体重命名为%s",
+  "effect.blockscepter.blessing": "祝福",
+  "effect.blockscepter.armor": "护甲"
 }
