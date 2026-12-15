@@ -19,6 +19,9 @@ public class WindChargeMainFunc extends ScepterFunc {
         Vec3d rotation = player.getRotationVector();
         Vec3d v0 = player.getVelocity();
         Vec3d v1 = v0.multiply(keepRatio).add(rotation.multiply(finalSpeed*(1-keepRatio)));
+        if(v1.length() > finalSpeed){
+            v1 = v1.normalize().multiply(v0.length());
+        }
         player.setVelocity(v1);
         player.velocityModified = true;
 

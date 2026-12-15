@@ -17,5 +17,5 @@ public class LapisBlockFunc extends ScepterFunc {
     }
 
     @Override
-    public int getCd(){return 12;}
+    public int getCd(){return 5;}
 }
