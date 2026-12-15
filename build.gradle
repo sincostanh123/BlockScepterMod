@@ -44,10 +44,11 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
-	modImplementation "ognl:ognl:3.4.2"
-	include "ognl:ognl:3.4.2"
-	include modImplementation("net.fabricmc.fabric-api:fabric-key-binding-api-v1:1.0.36+fb8d95d0c0")
-	
+	// 注意：不要 include/bundle fabric-api 的模块（如 fabric-key-binding-api-v1）——
+	// 游戏端已装 fabric-api 时会造成模块重复；fabric.mod.json 里的
+	// "fabric-key-binding-api-v1" depends 由已安装的 fabric-api 满足即可。
+	// 之前那行 include modImplementation(...:1.0.36+fb8d95d0c0) 引用的版本不存在，
+	// 导致 processIncludeJars 失败、build/libs 产不出正式 jar。
 }
 
 
