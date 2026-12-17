@@ -45,7 +45,8 @@ public class CampfireMainFunc extends ScepterFunc {
     }
 
     public static ActionResult attackingEntity(
-            PlayerEntity player, World world, Hand hand, Entity entity, @Nullable EntityHitResult hitResult){
+            PlayerEntity player, World world, Hand hand, Entity entity, @Nullable EntityHitResult hitResult
+    ){
         if(!player.getWorld().isClient
             && (player.getMainHandStack().getItem() instanceof ScepterItem)
             && player.getOffHandStack().isOf(Items.CAMPFIRE)

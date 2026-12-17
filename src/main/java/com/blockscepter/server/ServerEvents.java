@@ -22,7 +22,6 @@ public class ServerEvents {
     public static void register(){
         ServerTickEvents.START_SERVER_TICK.register(server -> {
             ServerEventProfiler.currentNanoTime = System.nanoTime();
-//            TotemOfUndyingFunc.BlessedPlayerManager.updateTick(server);
             ServerScheduledEvent.tick(server);
             for(ServerPlayerEntity player : server.getPlayerManager().getPlayerList()){
                 CampfireMainFunc.holdingEffect(player);

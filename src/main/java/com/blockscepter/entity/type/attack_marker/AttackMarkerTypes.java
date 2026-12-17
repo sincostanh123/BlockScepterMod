@@ -156,10 +156,10 @@ public class AttackMarkerTypes {
 
     public static final AttackMarkerType HEROBRINE_HEAD_ATTACKER = register(
             "herobrine_head_attacker",
-            CrashDetector.CRASH_ON_BLOCK,
+            CrashDetector.CRASH_ON_BLOCK.or(CrashDetector.CRASH_ON_ENTITY),
             PassAction.EMPTY,
             (user, attacker, world) -> {
-                world.createExplosion(attacker,attacker.getX(),attacker.getY(),attacker.getZ(),3, World.ExplosionSourceType.MOB);
+                world.createExplosion(user,attacker.getX(),attacker.getY(),attacker.getZ(),3, World.ExplosionSourceType.MOB);
                 attacker.discard();
             }
     );

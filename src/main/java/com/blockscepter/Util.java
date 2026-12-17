@@ -109,7 +109,6 @@ public class Util {
         HEROBRINE_HEAD.set(DataComponentTypes.PROFILE,profileComponent);
     }
 
-
     public static void playSound(PlayerEntity player, SoundEvent sound){
         if(player.getWorld().isClient)return;
         ServerWorld world = (ServerWorld) player.getWorld();

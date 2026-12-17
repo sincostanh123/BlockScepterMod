@@ -66,11 +66,11 @@ public interface CrashDetector {
             return nextBlock.isOf(block.getBlock());
         };
     }
-
-
-    CrashDetector CRASH_ON_ENTITY = (attackMarker -> !Util.getNearEntitiesInCube(attackMarker, 1, entity -> !entity.getUuid().equals(attackMarker.getUserID())).isEmpty());
     static boolean harderThan(BlockState block, double hardness){
         return block.isIn(ModBlockTags.UNBREAKABLE_BLOCK)
                 || block.getBlock().getHardness() > hardness && !block.isIn(ModBlockTags.FLUID_BLOCK);
     }
+
+    CrashDetector CRASH_ON_ENTITY = (attackMarker -> !Util.getNearEntitiesInCube(attackMarker, 1, entity -> !entity.getUuid().equals(attackMarker.getUserID())).isEmpty());
+    CrashDetector CRASH_ON_ANY = CRASH_ON_BLOCK.or(CRASH_ON_ENTITY);
 }
