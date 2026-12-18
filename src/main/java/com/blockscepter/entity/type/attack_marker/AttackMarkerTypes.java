@@ -59,7 +59,7 @@ public class AttackMarkerTypes {
                 }
             });
     public static final AttackMarkerType TNT_ATTACKER = register(
-            AttackMarkerType.blockAttacker(
+            AttackMarkerType.Factory.blockAttacker(
                     Blocks.TNT,0,false,false,
                     PassAction.EMPTY,
                     ((user, attackMarker1, world1) -> {
@@ -73,7 +73,7 @@ public class AttackMarkerTypes {
                     CrashDetector.crashOnBlockHarderThan(0.1)
                             .and(CrashDetector.crashOnBlockOf(Blocks.WATER).negate())
                             .or(CrashDetector.CRASH_ON_ENTITY)
-            )
+            ).create()
     );
     public static final AttackMarkerType LIGHTNING_ATTACKER = register(
             "lightning_attacker",
@@ -265,16 +265,17 @@ public class AttackMarkerTypes {
     );
 
     public static final AttackMarkerType POINTED_DRIPSTONE_BLOCK_ATTACKER = register(
-            AttackMarkerType.blockAttacker(Blocks.POINTED_DRIPSTONE,25f,DamageTypes.FALLING_STALACTITE,false,false,PassAction.EMPTY,CrashAction.EMPTY)
+            AttackMarkerType.Factory.blockAttacker(Blocks.POINTED_DRIPSTONE,25f,DamageTypes.FALLING_STALACTITE,false,false,PassAction.EMPTY,CrashAction.EMPTY)
                     .setCrashDetector(
                             CrashDetector.crashOnBlockHarderThan(Blocks.POINTED_DRIPSTONE)
                                     .or(CrashDetector.CRASH_ON_ENTITY)
                     )
+                    .create()
     );
 
     //scepter_drop/ice 冰球：留冰块的冰冻弹（对应数据包 scepter_drop/ice）
     public static final AttackMarkerType ICE_BALL_ATTACKER = register(
-            AttackMarkerType.blockAttacker(Blocks.ICE,17f,DamageTypes.FREEZE,false,true,
+            AttackMarkerType.Factory.blockAttacker(Blocks.ICE,17f,DamageTypes.FREEZE,false,true,
                     (user, attackMarker, world) -> {
                         for(Entity entity:Util.getNearEntitiesInCube(attackMarker,1)){
                             if(entity.getUuid().equals(attackMarker.getUserID()))continue;
@@ -290,6 +291,7 @@ public class AttackMarkerTypes {
                 BlockState block = world.getBlockState(attackMarker.getBlockPos());
                 return isNotIcePassable(nextBlock) || isNotIcePassable(block);
             })
+                    .create()
     );
 
     private static boolean isNotIcePassable(BlockState blockState){

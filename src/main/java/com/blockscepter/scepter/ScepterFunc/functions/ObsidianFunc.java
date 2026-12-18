@@ -20,7 +20,6 @@ public class ObsidianFunc extends ScepterFunc {
                 for(int k=-2;k<=2;k++){
                     double r=Math.sqrt(i*i+j*j+k*k);
                     if(r>2.3)continue;
-                    //AttackMarkerEntity attackMarker = spawnObsidianAttackMarker(player,world,centerPos.add(i,j,k));
                     AttackMarkerEntity.spawn(world,centerPos.add(i,j,k),player.getRotationVector(),3,3,player, AttackMarkerTypes.OBSIDIAN_ATTACKER);
                 }
             }

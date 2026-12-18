@@ -56,13 +56,10 @@ public class AttackMarkerEntity extends Entity {
     }
 
     public CrashDetector getCrashDetector(){return this.attackerType.crashDetector;}
-    public void setCrashDetector(CrashDetector isCrashed){this.attackerType.crashDetector = isCrashed;}
 
     public PassAction getPassAction(){return this.attackerType.passAction;}
-    public void setPassAction(PassAction onPassing){this.attackerType.passAction = onPassing;}
 
     public CrashAction getCrashAction(){return this.attackerType.crashAction;}
-    public void setCrashAction(CrashAction onCrashing){this.attackerType.crashAction = onCrashing;}
 
     public int getRemainingTick(){return this.remainingTick;}
     public void setRemainingTick(int remainingTick){this.remainingTick = remainingTick;}
@@ -187,36 +184,6 @@ public class AttackMarkerEntity extends Entity {
             nbt.putUuid(OWNER_NBT_KEY, this.getUserID());
         }
         nbt.putString(ATTACKER_TYPE_NBT_KEY,this.attackerType.id.toString());
-    }
-
-    public static AttackMarkerEntity spawnBlockAttacker(
-            PlayerEntity player, double distance,int v,int remainingTick,Block block,float damage,
-            boolean hasTrace, boolean isRemain, PassAction besideDamage, CrashAction besideRemove
-    ){
-        BlockState setBlock = (hasTrace ? block.getDefaultState() : Blocks.AIR.getDefaultState());
-        AttackMarkerEntity attackMarker = spawn(
-                (ServerWorld) player.getWorld(),player.getEyePos().add(player.getRotationVector().multiply(distance)),
-                player.getRotationVector(),v,remainingTick,player,block.getDefaultState()
-        );
-        attackMarker.setCrashDetector(CrashDetector.crashOnBlockHarderThan(block));
-        attackMarker.setPassAction((user1, attackMarker1, world1) -> {
-            for(Entity entity : Util.getNearEntitiesInCube(attackMarker1,1)){
-                if(entity.getUuid().equals(attackMarker1.getUserID()))continue;
-                entity.damage(world1.getDamageSources().create(DamageTypes.GENERIC,user1), damage);
-            }
-            BlockPos lastBlockPos =
-                    Util.blockPosFromVec(attackMarker1.getPos().add(attackMarker1.getRotationVector().multiply(-1)));
-
-            world1.setBlockState(attackMarker1.getBlockPos(),setBlock);
-            world1.setBlockState(lastBlockPos,setBlock);
-            besideDamage.run(user1,attackMarker1,world1);
-        });
-        attackMarker.setCrashAction((user1, attackMarker1, world1) -> {
-            besideRemove.run(user1,attackMarker1,world1);
-            if(isRemain) world1.setBlockState(attackMarker1.getBlockPos(),block.getDefaultState());
-            attackMarker1.discard();
-        });
-        return attackMarker;
     }
 
 }

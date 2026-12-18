@@ -16,7 +16,7 @@ public class PistonFunc extends ScepterFunc {
         double range = player.getAttributeValue(EntityAttributes.PLAYER_ENTITY_INTERACTION_RANGE);
         //1.21.1 的 Entity.raycast 只检测方块（对准实体也返回 BlockHitResult），
         //要用含实体检测的 Util.raycastEntity 才能拿到准星对准的实体；过滤掉物品实体（同数据包 @e[type=!item]）
-        Entity target = Util.raycastEntity(player, range, 0, entity -> !(entity instanceof ItemEntity));
+        Entity target = Util.getTargetEntity(player, range, 0, entity -> !(entity instanceof ItemEntity));
         if(target != null){
             target.addVelocity(player.getRotationVector().multiply(5));
         }

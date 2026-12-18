@@ -25,7 +25,6 @@ public class EnderPearlMainFunc extends ScepterFunc {
             targetPos = Util.vecFromBlockPos(staringBlock.up()).add(0.5,0.1,0.5);
             player.teleport(world,targetPos.x,targetPos.y,targetPos.z, PositionFlag.VALUES,player.getYaw(),player.getPitch());
             Util.playSound(player, SoundEvents.ENTITY_PLAYER_TELEPORT);
-            //Util.executeCommand(player,"particle portal ^ ^ ^1 0.8 0.8 0.8 0 80");
             world.spawnParticles(ParticleTypes.PORTAL,partilePos.x,partilePos.y,partilePos.z,
                     80,0.8,0.8,0.8,0);
             player.fallDistance = 0;

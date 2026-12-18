@@ -34,6 +34,7 @@ import net.minecraft.sound.SoundEvent;
 import net.minecraft.text.Text;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.Uuids;
+import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
@@ -241,6 +242,11 @@ public class Util {
             if(!entity.getWorld().getBlockState(staringPos).isIn(ModBlockTags.AIR))break;
         }
         return staringPos;
+//        HitResult result = entity.raycast(range,1,false);
+//        if(result instanceof BlockHitResult blockHitResult){
+//            return blockHitResult.getBlockPos();
+//        }
+//        return BlockPos.ofFloored(entity.getEyePos().add(entity.getRotationVector().multiply(range)));
     }
 
     /**
@@ -256,7 +262,7 @@ public class Util {
      * @param filter      实体过滤条件
      * @return 命中的最近实体，未命中返回 null
      */
-    public static Entity raycastEntity(Entity shooter, double maxDistance, float tickDelta, Predicate<Entity> filter){
+    public static Entity getTargetEntity(Entity shooter, double maxDistance, float tickDelta, Predicate<Entity> filter){
         World world = shooter.getWorld();
         Vec3d start = shooter.getCameraPosVec(tickDelta);
         Vec3d rotation = shooter.getRotationVec(tickDelta);
@@ -324,9 +330,8 @@ public class Util {
         return true;
     }
 
-    /** {@link #raycastEntity(Entity, double, float, Predicate)} 的默认过滤重载（命中任意实体）。 */
-    public static Entity raycastEntity(Entity shooter, double maxDistance, float tickDelta){
-        return raycastEntity(shooter, maxDistance, tickDelta, entity -> true);
+    public static Entity getTargetEntity(Entity shooter, double maxDistance, float tickDelta){
+        return getTargetEntity(shooter, maxDistance, tickDelta, entity -> true);
     }
 
     public static List<Entity> getNearEntitiesInCube(Entity entity, double size, Predicate<Entity> predicate){
